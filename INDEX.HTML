@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakh Time Afterwork — L'agence qui remplit vos soirées en semaine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --or: #C9A84C;
+    --or-light: #F2D98A;
+    --or-dark: #9A7A2E;
+    --noir: #0D0D0D;
+    --noir-soft: #1A1A1A;
+    --blanc: #FFFFFF;
+    --gris: #6B6B6B;
+    --gris-light: #F5F2EC;
+    --ivoire: #FAF6EE;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--noir);
+    color: var(--blanc);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(13,13,13,0.95);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    backdrop-filter: blur(10px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600;
+    color: var(--or); letter-spacing: 2px;
+  }
+  .nav-logo span { color: var(--blanc); font-weight: 300; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--or); }
+  .nav-cta {
+    background: var(--or); color: var(--noir);
+    padding: 0.6rem 1.5rem; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--or-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 80%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      var(--noir);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-tag {
+    font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--or); margin-bottom: 1.5rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.4rem 1.2rem; display: inline-block;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 300; line-height: 1.05;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--or);
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 300; color: rgba(255,255,255,0.5);
+    margin-bottom: 2rem; letter-spacing: 1px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-line {
+    width: 80px; height: 1px; background: var(--or);
+    margin: 0 auto 2rem; opacity: 0.6;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-desc {
+    max-width: 540px; font-size: 0.9rem; line-height: 1.8;
+    color: rgba(255,255,255,0.6); margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .btn-primary {
+    background: var(--or); color: var(--noir);
+    padding: 0.9rem 2.5rem; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--or-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent; color: var(--or);
+    padding: 0.9rem 2.5rem;
+    border: 1px solid rgba(201,168,76,0.5); cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--or); background: rgba(201,168,76,0.08); }
+
+  /* Soleil décoratif */
+  .sun-deco {
+    width: 120px; height: 60px; margin: 0 auto 2.5rem;
+    position: relative;
+    animation: fadeUp 0.8s 0.05s ease both;
+  }
+  .sun-deco svg { width: 100%; height: 100%; }
+
+  /* ── STATS ── */
+  .stats {
+    display: flex; justify-content: center; gap: 4rem;
+    flex-wrap: wrap; padding: 3rem 2rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    background: rgba(201,168,76,0.03);
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 600; color: var(--or);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-top: 0.4rem;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--or); margin-bottom: 1rem; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;
+    line-height: 1.2; margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--or); }
+  .section-desc {
+    font-size: 0.9rem; line-height: 1.9;
+    color: rgba(255,255,255,0.55); max-width: 520px;
+  }
+
+  /* ── QUI SOMMES-NOUS ── */
+  .about { background: var(--noir-soft); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .about-visual {
+    position: relative; display: flex;
+    align-items: center; justify-content: center;
+  }
+  .about-card {
+    background: var(--noir);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2.5rem; width: 100%;
+  }
+  .about-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--or); margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .about-items { list-style: none; }
+  .about-items li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    font-size: 0.85rem; color: rgba(255,255,255,0.6);
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .about-items li:last-child { border-bottom: none; }
+  .about-items li::before {
+    content: '◆'; color: var(--or); font-size: 0.4rem; flex-shrink: 0;
+  }
+
+  /* ── SERVICES : 2 COLONNES ── */
+  .services-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    margin-top: 4rem;
+  }
+  .service-card {
+    background: var(--noir-soft);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 3rem 2.5rem;
+    transition: border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    background: rgba(201,168,76,0.04);
+  }
+  .service-card.featured {
+    border-color: rgba(201,168,76,0.35);
+    background: rgba(201,168,76,0.05);
+  }
+  .service-icon {
+    font-size: 1.8rem; margin-bottom: 1.5rem;
+    display: block;
+  }
+  .service-type {
+    font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--or); margin-bottom: 0.6rem;
+  }
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 600; margin-bottom: 1rem;
+  }
+  .service-desc {
+    font-size: 0.85rem; line-height: 1.8;
+    color: rgba(255,255,255,0.55); margin-bottom: 1.5rem;
+  }
+  .service-features { list-style: none; }
+  .service-features li {
+    font-size: 0.82rem; color: rgba(255,255,255,0.45);
+    padding: 0.35rem 0;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .service-features li::before { content: '—'; color: var(--or); font-size: 0.7rem; }
+
+  /* ── OFFRES ── */
+  .offres { background: var(--noir-soft); }
+  .offres-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 4rem;
+  }
+  .offre-card {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2.5rem 2rem; position: relative;
+    transition: all 0.3s;
+  }
+  .offre-card:hover { border-color: var(--or); transform: translateY(-4px); }
+  .offre-card.best {
+    border-color: var(--or);
+    background: rgba(201,168,76,0.05);
+  }
+  .offre-badge {
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--or); color: var(--noir);
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 2px;
+    padding: 0.3rem 1rem; text-transform: uppercase; white-space: nowrap;
+  }
+  .offre-nom {
+    font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--or); margin-bottom: 1rem;
+  }
+  .offre-prix {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 600; color: var(--blanc);
+    margin-bottom: 0.3rem;
+  }
+  .offre-periode {
+    font-size: 0.72rem; color: rgba(255,255,255,0.35);
+    margin-bottom: 1.5rem;
+  }
+  .offre-sep {
+    height: 1px; background: rgba(201,168,76,0.2); margin-bottom: 1.5rem;
+  }
+  .offre-features { list-style: none; margin-bottom: 2rem; }
+  .offre-features li {
+    font-size: 0.82rem; color: rgba(255,255,255,0.55);
+    padding: 0.4rem 0; display: flex; gap: 0.7rem; align-items: flex-start;
+  }
+  .offre-features li::before { content: '✓'; color: var(--or); font-size: 0.7rem; flex-shrink: 0; margin-top: 2px; }
+  .offre-cta {
+    display: block; text-align: center;
+    padding: 0.8rem; border: 1px solid rgba(201,168,76,0.4);
+    color: var(--or); text-decoration: none;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    transition: all 0.3s; cursor: pointer; background: none; width: 100%;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .offre-cta:hover, .offre-card.best .offre-cta {
+    background: var(--or); color: var(--noir); border-color: var(--or);
+  }
+
+  /* ── FORMULAIRES ── */
+  .demande { background: var(--noir); }
+  .demande-tabs {
+    display: flex; gap: 0; margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .demande-tab {
+    padding: 1rem 2.5rem;
+    font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); cursor: pointer;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: all 0.3s; background: none; border-top: none;
+    border-left: none; border-right: none;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .demande-tab.active {
+    color: var(--or); border-bottom-color: var(--or);
+  }
+  .demande-tab:hover { color: var(--or); }
+
+  .form-panel { display: none; }
+  .form-panel.active { display: block; }
+
+  .form-intro {
+    margin-bottom: 2.5rem;
+  }
+  .form-intro h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; margin-bottom: 0.5rem;
+  }
+  .form-intro h3 em { font-style: italic; color: var(--or); }
+  .form-intro p {
+    font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.7;
+  }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-full { grid-column: 1 / -1; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label {
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--or);
+  }
+  .form-input, .form-select, .form-textarea {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--blanc); padding: 0.85rem 1rem;
+    font-family: 'Montserrat', sans-serif; font-size: 0.85rem;
+    outline: none; transition: border-color 0.3s; width: 100%;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--or);
+    background: rgba(201,168,76,0.04);
+  }
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: rgba(255,255,255,0.2);
+  }
+  .form-select option { background: var(--noir-soft); color: var(--blanc); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+
+  .form-note {
+    font-size: 0.75rem; color: rgba(255,255,255,0.35);
+    margin-top: 0.3rem; line-height: 1.5;
+  }
+
+  .form-submit {
+    margin-top: 2rem;
+    background: var(--or); color: var(--noir);
+    padding: 1rem 3rem; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; transition: all 0.3s; width: 100%;
+  }
+  .form-submit:hover { background: var(--or-light); transform: translateY(-1px); }
+
+  .success-msg {
+    display: none;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 2rem; text-align: center;
+    margin-top: 1.5rem;
+  }
+  .success-msg h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--or); margin-bottom: 0.5rem;
+  }
+  .success-msg p { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--noir-soft); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-info { }
+  .contact-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--or); font-size: 0.9rem; flex-shrink: 0;
+  }
+  .contact-item-label {
+    font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--or); margin-bottom: 0.3rem;
+  }
+  .contact-item-val {
+    font-size: 0.88rem; color: rgba(255,255,255,0.7);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--noir);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; color: var(--or);
+    letter-spacing: 3px; margin-bottom: 0.5rem;
+  }
+  .footer-tagline {
+    font-size: 0.75rem; color: rgba(255,255,255,0.3);
+    font-style: italic; margin-bottom: 1.5rem;
+  }
+  .footer-links {
+    display: flex; gap: 2rem; justify-content: center;
+    list-style: none; margin-bottom: 2rem;
+  }
+  .footer-links a {
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--or); }
+  .footer-copy {
+    font-size: 0.7rem; color: rgba(255,255,255,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .offres-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .stats { gap: 2rem; }
+  }
+
+  /* Séparateur décoratif */
+  .sep {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .sep-line { flex: 1; height: 1px; background: rgba(201,168,76,0.2); }
+  .sep-diamond { color: var(--or); font-size: 0.5rem; }
+
+  /* ── CALENDRIER DISPONIBILITÉS ── */
+  .cal-section {
+    margin-bottom: 3rem;
+  }
+  .cal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; margin-bottom: 0.4rem;
+  }
+  .cal-title em { font-style: italic; color: var(--or); }
+  .cal-subtitle {
+    font-size: 0.8rem; color: rgba(255,255,255,0.4);
+    margin-bottom: 1.8rem; line-height: 1.6;
+  }
+  .cal-week-nav {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem;
+  }
+  .cal-week-label {
+    font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--or); flex: 1;
+  }
+  .cal-nav-btn {
+    background: none; border: 1px solid rgba(201,168,76,0.3);
+    color: var(--or); width: 32px; height: 32px; cursor: pointer;
+    font-size: 0.9rem; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; font-family: 'Montserrat', sans-serif;
+  }
+  .cal-nav-btn:hover { background: rgba(201,168,76,0.1); border-color: var(--or); }
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+    margin-bottom: 1rem;
+  }
+  .cal-day {
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 0.8rem 0.4rem; text-align: center;
+    position: relative; min-height: 80px;
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  }
+  .cal-day-name {
+    font-size: 0.6rem; letter-spacing: 1px; text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+  .cal-day-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: rgba(255,255,255,0.7);
+  }
+  .cal-slot {
+    font-size: 0.58rem; letter-spacing: 1px; text-transform: uppercase;
+    padding: 0.2rem 0.5rem; border-radius: 2px; width: 100%;
+    text-align: center; font-weight: 600;
+  }
+  .cal-slot.dispo {
+    background: rgba(201,168,76,0.15); color: var(--or);
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .cal-slot.indispo {
+    background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .cal-slot.reserve {
+    background: rgba(180,60,60,0.15); color: #E88;
+    border: 1px solid rgba(180,60,60,0.3);
+  }
+  .cal-day.past { opacity: 0.35; pointer-events: none; }
+  .cal-legend {
+    display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.5rem;
+  }
+  .cal-legend-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.68rem; color: rgba(255,255,255,0.4);
+  }
+  .legend-dot {
+    width: 10px; height: 10px; border-radius: 1px;
+  }
+  .legend-dot.dispo { background: rgba(201,168,76,0.4); border: 1px solid var(--or); }
+  .legend-dot.indispo { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+  .legend-dot.reserve { background: rgba(180,60,60,0.3); border: 1px solid rgba(180,60,60,0.4); }
+
+  /* ── ADMIN ── */
+  .admin-link {
+    text-align: right; margin-bottom: 0.5rem;
+  }
+  .admin-link a {
+    font-size: 0.65rem; color: rgba(255,255,255,0.2);
+    text-decoration: none; letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+  .admin-link a:hover { color: var(--or); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">BAKH TIME <span>AFTERWORK</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#offres">Offres</a></li>
+    <li><a href="#demande">Réserver</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#demande" class="nav-cta">Faire une demande</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Dakar · Sénégal · 2025</div>
+
+  <div class="sun-deco">
+    <svg viewBox="0 0 120 65" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 30 60 A 30 30 0 0 1 90 60" fill="#C9A84C" opacity="0.9"/>
+      <path d="M 44 60 A 16 16 0 0 1 76 60" fill="#F2D98A" opacity="0.7"/>
+      <line x1="60" y1="4"  x2="60" y2="0"  stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+      <line x1="36" y1="12" x2="33" y2="8"  stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+      <line x1="84" y1="12" x2="87" y2="8"  stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+      <line x1="16" y1="36" x2="12" y2="34" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+      <line x1="104" y1="36" x2="108" y2="34" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+      <line x1="60" y1="60" x2="0"  y2="60" stroke="#C9A84C" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+      <line x1="60" y1="60" x2="120" y2="60" stroke="#C9A84C" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <h1>Le bon moment<br><em>se passe ici.</em></h1>
+  <p class="hero-sub">L'agence qui remplit vos soirées en semaine</p>
+  <div class="hero-line"></div>
+  <p class="hero-desc">
+    Nous créons des soirées afterwork inoubliables pour les restaurants qui veulent remplir leurs tables en semaine, et des événements d'entreprise qui fédèrent vos équipes autour d'un moment convivial.
+  </p>
+  <div class="hero-btns">
+    <a href="#demande" class="btn-primary">Je suis un restaurant</a>
+    <a href="#demande" class="btn-outline">Je suis une entreprise</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">+40%</div>
+    <div class="stat-label">CA les soirs animés</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">25</div>
+    <div class="stat-label">Personnes garanties</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">4</div>
+    <div class="stat-label">Formats d'animation</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">0</div>
+    <div class="stat-label">Risque pour vous</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <span class="section-tag">Nos services</span>
+    <h2 class="section-title">Deux missions,<br><em>une seule expertise.</em></h2>
+    <p class="section-desc">Que vous soyez restaurant ou entreprise, nous concevons le moment parfait pour votre clientèle ou vos équipes.</p>
+
+    <div class="services-grid">
+      <!-- Restaurants -->
+      <div class="service-card featured">
+        <span class="service-icon">🍽</span>
+        <div class="service-type">Pour les restaurants</div>
+        <h3 class="service-title">Animation de soirées en semaine</h3>
+        <p class="service-desc">Vos tables sont vides le mardi et le mercredi ? Nous transformons vos soirées creuses en événements qui se remplissent. Vous ne gérez rien — nous nous occupons de tout.</p>
+        <ul class="service-features">
+          <li>Soirées ambiance &amp; animations sonores</li>
+          <li>Soirées quiz & jeux interactifs</li>
+          <li>Soirées thématiques (thiéboudiène gastro, afrobeats…)</li>
+          <li>Influenceurs food pour votre visibilité</li>
+          <li>Promotion réseaux sociaux incluse</li>
+          <li>25 personnes garanties pour la 1ère soirée</li>
+        </ul>
+      </div>
+
+      <!-- Entreprises -->
+      <div class="service-card">
+        <span class="service-icon">🏢</span>
+        <div class="service-type">Pour les entreprises</div>
+        <h3 class="service-title">Organisation d'afterworks d'entreprise</h3>
+        <p class="service-desc">Fédérez vos équipes autour d'un moment convivial et mémorable. Nous sélectionnons le lieu, l'animation et gérons la logistique de A à Z pour votre afterwork.</p>
+        <ul class="service-features">
+          <li>Sélection du restaurant partenaire idéal</li>
+          <li>Animation sur mesure selon votre culture d'entreprise</li>
+          <li>Quiz & activités team building</li>
+          <li>Soirées thématiques personnalisées</li>
+          <li>Gestion invitations & logistique complète</li>
+          <li>Devis sur mesure selon effectif</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFRES -->
+<section id="offres" class="offres">
+  <div class="container">
+    <span class="section-tag">Tarifs restaurants</span>
+    <h2 class="section-title">Des formules claires,<br><em>des résultats mesurables.</em></h2>
+    <p class="section-desc">Nos offres mensuelles pour les restaurants. Pour les entreprises, contactez-nous pour un devis personnalisé.</p>
+
+    <div class="offres-grid">
+      <div class="offre-card">
+        <div class="offre-nom">Starter</div>
+        <div class="offre-prix">150 000 <small style="font-size:1rem">FCFA</small></div>
+        <div class="offre-periode">par mois</div>
+        <div class="offre-sep"></div>
+        <ul class="offre-features">
+          <li>1 soirée animée par mois</li>
+          <li>Format quiz ou thématique</li>
+          <li>Promotion réseaux sociaux</li>
+          <li>Compte-rendu de performance</li>
+        </ul>
+        <button class="offre-cta" onclick="selectOffre('Starter')">Choisir cette offre</button>
+      </div>
+
+      <div class="offre-card best">
+        <div class="offre-badge">Le plus choisi</div>
+        <div class="offre-nom">Growth</div>
+        <div class="offre-prix">280 000 <small style="font-size:1rem">FCFA</small></div>
+        <div class="offre-periode">par mois</div>
+        <div class="offre-sep"></div>
+        <ul class="offre-features">
+          <li>3 soirées animées par mois</li>
+          <li>Mix formats (musique, quiz, thème)</li>
+          <li>1 influenceur food intégré</li>
+          <li>Photos & vidéos de chaque soirée</li>
+          <li>Promotion ciblée Dakar</li>
+        </ul>
+        <button class="offre-cta" onclick="selectOffre('Growth')">Choisir cette offre</button>
+      </div>
+
+      <div class="offre-card">
+        <div class="offre-nom">Premium</div>
+        <div class="offre-prix">450 000 <small style="font-size:1rem">FCFA</small></div>
+        <div class="offre-periode">par mois</div>
+        <div class="offre-sep"></div>
+        <ul class="offre-features">
+          <li>1 soirée chaque semaine</li>
+          <li>Animations sonores + influenceurs</li>
+          <li>Gestion réseaux sociaux incluse</li>
+          <li>Contenu photo & vidéo pro</li>
+          <li>Rapport mensuel détaillé</li>
+        </ul>
+        <button class="offre-cta" onclick="selectOffre('Premium')">Choisir cette offre</button>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem; text-align:center;">
+      <p style="font-size:0.75rem; color:rgba(255,255,255,0.3); font-style:italic;">
+        * Engagement minimum 2 mois · Résiliation avec 30 jours de préavis<br>
+        * Première soirée test : 95 000 FCFA — acompte 50% avant, solde après · Engagement minimum 2 mois
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- DEMANDE -->
+<section id="demande" class="demande">
+  <div class="container">
+    <span class="section-tag">Demande de disponibilité</span>
+    <h2 class="section-title">Faites votre demande<br><em>en 2 minutes.</em></h2>
+
+
+    <!-- CALENDRIER DISPONIBILITÉS -->
+    <div class="cal-section">
+      <div class="admin-link"><a href="#" onclick="toggleAdmin(event)">⚙ Gérer mes disponibilités</a></div>
+      <h3 class="cal-title">Mes <em>disponibilités</em> cette semaine</h3>
+      <p class="cal-subtitle">Cliquez sur un créneau disponible puis remplissez le formulaire ci-dessous.<br>Les disponibilités sont mises à jour chaque semaine par notre équipe.</p>
+
+      <div class="cal-week-nav">
+        <span class="cal-week-label" id="week-label">Semaine du …</span>
+        <button class="cal-nav-btn" onclick="changeWeek(-1)">‹</button>
+        <button class="cal-nav-btn" onclick="changeWeek(1)">›</button>
+      </div>
+
+      <div class="cal-grid" id="cal-grid"></div>
+
+      <div class="cal-legend">
+        <div class="cal-legend-item"><div class="legend-dot dispo"></div>Disponible</div>
+        <div class="cal-legend-item"><div class="legend-dot reserve"></div>Réservé</div>
+        <div class="cal-legend-item"><div class="legend-dot indispo"></div>Indisponible</div>
+      </div>
+    </div>
+
+    <!-- PANEL ADMIN (caché par défaut) -->
+    <div id="admin-panel" style="display:none; margin-bottom:3rem;">
+      <div style="border:1px solid rgba(201,168,76,0.3); padding:2rem; background:rgba(201,168,76,0.04);">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--or);">⚙ Gestion des disponibilités</div>
+          <button onclick="toggleAdmin(event)" style="background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:1.2rem;">✕</button>
+        </div>
+
+        <!-- Mot de passe admin -->
+        <div id="admin-login" style="">
+          <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin-bottom:1rem;">Entrez le code administrateur pour modifier les disponibilités.</p>
+          <div style="display:flex;gap:1rem;align-items:center;">
+            <input type="password" id="admin-pwd" class="form-input" placeholder="Code admin" style="max-width:200px;" onkeydown="if(event.key==='Enter')checkAdmin()">
+            <button onclick="checkAdmin()" class="btn-primary" style="padding:0.7rem 1.5rem;font-size:0.7rem;">Accéder</button>
+          </div>
+          <p id="pwd-error" style="color:#E88;font-size:0.75rem;margin-top:0.5rem;display:none;">Code incorrect.</p>
+        </div>
+
+        <div id="admin-content" style="display:none;">
+          <p style="font-size:0.78rem;color:rgba(255,255,255,0.4);margin-bottom:1.5rem;">Cliquez sur un jour pour modifier ses créneaux. Les modifications sont enregistrées automatiquement.</p>
+          <div class="cal-grid" id="admin-cal-grid"></div>
+
+          <div style="margin-top:1.5rem;">
+            <p style="font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--or);margin-bottom:0.8rem;">Modifier un créneau</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;align-items:end;">
+              <div class="form-group">
+                <label class="form-label">Jour</label>
+                <select class="form-select" id="admin-day">
+                  <option value="0">Lundi</option>
+                  <option value="1">Mardi</option>
+                  <option value="2">Mercredi</option>
+                  <option value="3">Jeudi</option>
+                  <option value="4">Vendredi</option>
+                  <option value="5">Samedi</option>
+                  <option value="6">Dimanche</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Créneau</label>
+                <select class="form-select" id="admin-slot">
+                  <option value="soir">Soir</option>
+                  <option value="aprem">Après-midi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Statut</label>
+                <select class="form-select" id="admin-status">
+                  <option value="dispo">Disponible</option>
+                  <option value="reserve">Réservé</option>
+                  <option value="indispo">Indisponible</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="applyAdmin()" class="form-submit" style="margin-top:1rem;width:auto;padding:0.8rem 2rem;">Appliquer la modification</button>
+            <p id="admin-saved" style="color:var(--or);font-size:0.75rem;margin-top:0.5rem;display:none;">✓ Enregistré !</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demande-tabs">
+      <button class="demande-tab active" onclick="switchTab('restaurant')">🍽 Je suis un restaurant</button>
+      <button class="demande-tab" onclick="switchTab('entreprise')">🏢 Je suis une entreprise</button>
+    </div>
+
+    <!-- FORM RESTAURANT -->
+    <div id="form-restaurant" class="form-panel active">
+      <div class="form-intro">
+        <h3>Vérifier mes <em>disponibilités</em></h3>
+        <p>Remplissez ce formulaire et nous vous répondons sous 24h avec nos disponibilités et une proposition adaptée à votre restaurant.</p>
+      </div>
+
+      <form onsubmit="submitForm(event, 'restaurant')">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Nom du restaurant *</label>
+            <input type="text" class="form-input" placeholder="Ex: Le Cabanon Dakar" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Votre nom & prénom *</label>
+            <input type="text" class="form-input" placeholder="Prénom Nom" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Téléphone / WhatsApp *</label>
+            <input type="tel" class="form-input" placeholder="+221 77 779 56 74" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="votre@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Zone / Quartier *</label>
+            <select class="form-select" required>
+              <option value="" disabled selected>Sélectionner</option>
+              <option>Plateau</option>
+              <option>Almadies</option>
+              <option>Mermoz</option>
+              <option>Ouakam</option>
+              <option>Ngor</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Capacité du restaurant</label>
+            <select class="form-select">
+              <option value="" disabled selected>Nombre de couverts</option>
+              <option>Moins de 30 couverts</option>
+              <option>30 à 60 couverts</option>
+              <option>60 à 100 couverts</option>
+              <option>Plus de 100 couverts</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Soirée souhaitée *</label>
+            <select class="form-select" required>
+              <option value="" disabled selected>Jour préféré</option>
+              <option>Lundi</option>
+              <option>Mardi</option>
+              <option>Mercredi</option>
+              <option>Jeudi</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Formule souhaitée</label>
+            <select class="form-select" id="offre-select">
+              <option value="" disabled selected>Sélectionner</option>
+              <option>Soirée test (sans engagement)</option>
+              <option>Starter — 150 000 FCFA/mois</option>
+              <option>Growth — 280 000 FCFA/mois</option>
+              <option>Premium — 450 000 FCFA/mois</option>
+              <option>Je ne sais pas encore</option>
+            </select>
+          </div>
+          <div class="form-group form-full">
+            <label class="form-label">Type d'animation souhaité</label>
+            <textarea class="form-textarea" placeholder="Quiz, soirée thématique, animations… Dites-nous ce que vous imaginez pour votre restaurant." style="min-height:90px;"></textarea>
+          </div>
+          <div class="form-group form-full">
+            <label class="form-label">Message complémentaire</label>
+            <textarea class="form-textarea" placeholder="Parlez-nous de votre restaurant, de votre clientèle habituelle, de vos contraintes…"></textarea>
+          </div>
+        </div>
+        <p class="form-note">* Champs obligatoires · Nous vous répondons sous 24h via WhatsApp ou email</p>
+        <button type="submit" class="form-submit">Envoyer ma demande de disponibilité</button>
+      </form>
+      <div id="success-restaurant" class="success-msg">
+        <h4>WhatsApp ouvert ✓</h4>
+        <p>Votre message a été préparé automatiquement. <strong style="color:var(--or)">Envoyez-le sur WhatsApp</strong> pour finaliser votre demande.<br><br>Nous vous répondons dans les 24h. Vous pouvez aussi nous écrire directement : <strong style="color:var(--or)">+221 77 779 56 74</strong></p>
+      </div>
+    </div>
+
+    <!-- FORM ENTREPRISE -->
+    <div id="form-entreprise" class="form-panel">
+      <div class="form-intro">
+        <h3>Organiser votre <em>afterwork d'entreprise</em></h3>
+        <p>Décrivez votre projet et nous vous proposons un concept sur mesure avec sélection du lieu, animation et logistique complète.</p>
+      </div>
+
+      <form onsubmit="submitForm(event, 'entreprise')">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Nom de l'entreprise *</label>
+            <input type="text" class="form-input" placeholder="Nom de votre société" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Votre nom & prénom *</label>
+            <input type="text" class="form-input" placeholder="Prénom Nom" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Téléphone / WhatsApp *</label>
+            <input type="tel" class="form-input" placeholder="+221 77 779 56 74" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email professionnel *</label>
+            <input type="email" class="form-input" placeholder="vous@entreprise.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nombre de participants *</label>
+            <select class="form-select" required>
+              <option value="" disabled selected>Effectif estimé</option>
+              <option>Moins de 20 personnes</option>
+              <option>20 à 50 personnes</option>
+              <option>50 à 100 personnes</option>
+              <option>Plus de 100 personnes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date souhaitée</label>
+            <input type="date" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget indicatif</label>
+            <select class="form-select">
+              <option value="" disabled selected>Fourchette de budget</option>
+              <option>Moins de 200 000 FCFA</option>
+              <option>200 000 – 500 000 FCFA</option>
+              <option>500 000 – 1 000 000 FCFA</option>
+              <option>Plus de 1 000 000 FCFA</option>
+              <option>À définir ensemble</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Secteur d'activité</label>
+            <input type="text" class="form-input" placeholder="Finance, Tech, Santé, Commerce…">
+          </div>
+          <div class="form-group form-full">
+            <label class="form-label">Décrivez votre projet *</label>
+            <textarea class="form-textarea" placeholder="Quel est l'objectif de cet afterwork ? Célébration, fin de projet, team building, accueil de partenaires… Plus vous nous en dites, mieux nous pouvons vous proposer quelque chose d'adapté." required></textarea>
+          </div>
+          <div class="form-group form-full">
+            <label class="form-label">Avez-vous déjà un lieu en tête ?</label>
+            <textarea class="form-textarea" placeholder="Si non, nous sélectionnons le restaurant partenaire le plus adapté parmi notre réseau à Dakar." style="min-height:80px;"></textarea>
+          </div>
+        </div>
+        <p class="form-note">* Champs obligatoires · Devis gratuit sous 48h · Aucun engagement à cette étape</p>
+        <button type="submit" class="form-submit">Demander un devis gratuit</button>
+      </form>
+      <div id="success-entreprise" class="success-msg">
+        <h4>WhatsApp ouvert ✓</h4>
+        <p>Votre message a été préparé automatiquement. <strong style="color:var(--or)">Envoyez-le sur WhatsApp</strong> pour finaliser votre demande.<br><br>Devis gratuit sous 48h. Contact direct : <strong style="color:var(--or)">+221 77 779 56 74</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="section-tag">Contact direct</span>
+        <h2 class="section-title">On préfère<br><em>vous parler.</em></h2>
+        <p class="section-desc" style="margin-bottom:2.5rem;">
+          Vous préférez discuter directement ? Écrivez-nous sur WhatsApp, c'est le moyen le plus rapide pour avancer ensemble.
+        </p>
+
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-item-label">WhatsApp</div>
+            <div class="contact-item-val">+221 77 779 56 74</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val">bakhtimeafterwork@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📸</div>
+          <div>
+            <div class="contact-item-label">Instagram</div>
+            <div class="contact-item-val">@bakhtimeafterwork</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Zone d'intervention</div>
+            <div class="contact-item-val">Dakar et ses environs</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-item-label">Disponibilité</div>
+            <div class="contact-item-val">Lundi – Samedi, 9h – 18h</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="border:1px solid rgba(201,168,76,0.2); padding:2.5rem;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-style:italic; color:var(--or); margin-bottom:1.5rem;">Notre promesse</div>
+          <div class="sep"><div class="sep-line"></div><div class="sep-diamond">◆</div><div class="sep-line"></div></div>
+
+          <div style="margin: 1.5rem 0;">
+            <div style="font-size:0.65rem; letter-spacing:2px; text-transform:uppercase; color:var(--or); margin-bottom:0.5rem;">Pour les restaurants</div>
+            <p style="font-size:0.85rem; color:rgba(255,255,255,0.55); line-height:1.7;">Première soirée test à 95 000 FCFA — tarif découverte. Je m'engage à amener 25 personnes minimum. Si vous êtes satisfait, on signe un contrat mensuel.</p>
+          </div>
+
+          <div class="sep"><div class="sep-line"></div><div class="sep-diamond">◆</div><div class="sep-line"></div></div>
+
+          <div style="margin: 1.5rem 0;">
+            <div style="font-size:0.65rem; letter-spacing:2px; text-transform:uppercase; color:var(--or); margin-bottom:0.5rem;">Pour les entreprises</div>
+            <p style="font-size:0.85rem; color:rgba(255,255,255,0.55); line-height:1.7;">Devis gratuit, sans engagement. Nous gérons tout — lieu, animation, logistique — pour que vous profitiez pleinement du moment avec vos équipes.</p>
+          </div>
+
+          <div class="sep"><div class="sep-line"></div><div class="sep-diamond">◆</div><div class="sep-line"></div></div>
+
+          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; color:rgba(255,255,255,0.4); font-size:0.95rem; margin-top:1.5rem; line-height:1.6;">
+            "Le bon moment se passe ici."
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BAKH TIME AFTERWORK</div>
+  <div class="footer-tagline">L'agence qui remplit vos soirées en semaine · Dakar, Sénégal</div>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#offres">Offres</a></li>
+    <li><a href="#demande">Réserver</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Bakh Time Afterwork · Tous droits réservés</div>
+</footer>
+
+<script>
+  function switchTab(tab) {
+    document.querySelectorAll('.demande-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('form-' + tab).classList.add('active');
+  }
+
+  function selectOffre(offre) {
+    document.getElementById('offre-select').value = offre + ' — ' +
+      (offre === 'Starter' ? '75 000' : offre === 'Growth' ? '180 000' : '350 000') + ' FCFA/mois';
+    document.getElementById('demande').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      const tabs = document.querySelectorAll('.demande-tab');
+      tabs[0].click();
+    }, 600);
+  }
+
+  function submitForm(event, type) {
+    event.preventDefault();
+    const form = event.target;
+    const inputs = form.querySelectorAll('input, select, textarea');
+    let msg = '';
+
+    if (type === 'restaurant') {
+      const vals = {};
+      const labels = ['Restaurant', 'Nom', 'Téléphone', 'Email', 'Zone', 'Capacité', 'Soirée souhaitée', 'Formule', 'Animation souhaitée', 'Message'];
+      inputs.forEach((el, i) => { if (el.value) vals[labels[i] || 'Info'] = el.value; });
+      msg = '🍽 *DEMANDE RESTAURANT — BAKH TIME AFTERWORK*\n\n';
+      msg += '📍 *Restaurant :* ' + (vals['Restaurant'] || '—') + '\n';
+      msg += '👤 *Contact :* ' + (vals['Nom'] || '—') + '\n';
+      msg += '📱 *Téléphone :* ' + (vals['Téléphone'] || '—') + '\n';
+      msg += '📧 *Email :* ' + (vals['Email'] || '—') + '\n';
+      msg += '📌 *Zone :* ' + (vals['Zone'] || '—') + '\n';
+      msg += '🪑 *Capacité :* ' + (vals['Capacité'] || '—') + '\n';
+      msg += '📅 *Soirée souhaitée :* ' + (vals['Soirée souhaitée'] || '—') + '\n';
+      msg += '💼 *Formule :* ' + (vals['Formule'] || '—') + '\n';
+      if (vals['Animation souhaitée']) msg += '🎭 *Animation :* ' + vals['Animation souhaitée'] + '\n';
+      if (vals['Message']) msg += '💬 *Message :* ' + vals['Message'] + '\n';
+      msg += '\n_Envoyé depuis bakhtimeafterwork.com_';
+    } else {
+      const vals = {};
+      const labels = ['Entreprise', 'Nom', 'Téléphone', 'Email', 'Participants', 'Date', 'Budget', 'Secteur', 'Projet', 'Lieu'];
+      inputs.forEach((el, i) => { if (el.value) vals[labels[i] || 'Info'] = el.value; });
+      msg = '🏢 *DEMANDE ENTREPRISE — BAKH TIME AFTERWORK*\n\n';
+      msg += '🏢 *Entreprise :* ' + (vals['Entreprise'] || '—') + '\n';
+      msg += '👤 *Contact :* ' + (vals['Nom'] || '—') + '\n';
+      msg += '📱 *Téléphone :* ' + (vals['Téléphone'] || '—') + '\n';
+      msg += '📧 *Email :* ' + (vals['Email'] || '—') + '\n';
+      msg += '👥 *Participants :* ' + (vals['Participants'] || '—') + '\n';
+      msg += '📅 *Date :* ' + (vals['Date'] || '—') + '\n';
+      msg += '💰 *Budget :* ' + (vals['Budget'] || '—') + '\n';
+      msg += '🏭 *Secteur :* ' + (vals['Secteur'] || '—') + '\n';
+      if (vals['Projet']) msg += '📝 *Projet :* ' + vals['Projet'] + '\n';
+      if (vals['Lieu']) msg += '📍 *Lieu :* ' + vals['Lieu'] + '\n';
+      msg += '\n_Envoyé depuis bakhtimeafterwork.com_';
+    }
+
+    const url = 'https://wa.me/221777795674?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank');
+
+    // Afficher message de confirmation
+    const success = document.getElementById('success-' + type);
+    success.style.display = 'block';
+    form.style.display = 'none';
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+
+  // ── CALENDRIER ────────────────────────────────────────────────────────
+  const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+  const JOURS_FULL = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+
+  // Disponibilités par défaut (clé = "semaine_jour_slot")
+  // semaine = offset depuis semaine courante (0 = cette semaine, 1 = suivante...)
+  let dispos = JSON.parse(localStorage.getItem('bta_dispos') || 'null') || {
+    '0_0_soir': 'dispo',   // Lundi soir
+    '0_1_soir': 'dispo',   // Mardi soir
+    '0_2_soir': 'dispo',   // Mercredi soir
+    '0_3_soir': 'dispo',   // Jeudi soir
+    '0_4_soir': 'reserve', // Vendredi soir — réservé
+    '0_4_aprem': 'dispo',
+    '0_5_soir': 'reserve', // Samedi — réservé
+    '0_0_aprem': 'indispo',
+    '0_1_aprem': 'dispo',
+    '0_2_aprem': 'indispo',
+    '0_3_aprem': 'dispo',
+    '0_6_soir': 'indispo',
+    '0_6_aprem': 'indispo',
+    '1_1_soir': 'dispo',
+    '1_2_soir': 'dispo',
+    '1_3_soir': 'dispo',
+    '1_4_soir': 'dispo',
+    '1_5_soir': 'dispo',
+    '1_0_soir': 'indispo',
+    '1_6_soir': 'indispo',
+  };
+
+  let currentWeekOffset = 0;
+  const ADMIN_CODE = 'bta2025';
+  let adminUnlocked = false;
+
+  function getMonday(offset) {
+    const d = new Date();
+    const day = d.getDay() || 7;
+    d.setDate(d.getDate() - day + 1 + offset * 7);
+    d.setHours(0,0,0,0);
+    return d;
+  }
+
+  function getSlotLabel(status) {
+    if (status === 'dispo')   return 'Disponible';
+    if (status === 'reserve') return 'Réservé';
+    return 'Indispo';
+  }
+
+  function renderCal(gridId, editable) {
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+    grid.innerHTML = '';
+    const monday = getMonday(currentWeekOffset);
+    const today = new Date(); today.setHours(0,0,0,0);
+
+    // Label semaine
+    const lundi = new Date(monday);
+    const dimanche = new Date(monday); dimanche.setDate(dimanche.getDate() + 6);
+    const fmt = d => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+    const lbl = document.getElementById('week-label');
+    if (lbl) lbl.textContent = `Semaine du ${fmt(lundi)} au ${fmt(dimanche)}`;
+
+    for (let i = 0; i < 7; i++) {
+      const date = new Date(monday); date.setDate(monday.getDate() + i);
+      const isPast = date < today;
+      const cell = document.createElement('div');
+      cell.className = 'cal-day' + (isPast ? ' past' : '');
+
+      const dayName = document.createElement('div');
+      dayName.className = 'cal-day-name';
+      dayName.textContent = JOURS[i];
+
+      const dayNum = document.createElement('div');
+      dayNum.className = 'cal-day-num';
+      dayNum.textContent = date.getDate();
+
+      cell.appendChild(dayName);
+      cell.appendChild(dayNum);
+
+      // Créneaux aprem + soir
+      ['aprem', 'soir'].forEach(slot => {
+        const key = currentWeekOffset + '_' + i + '_' + slot;
+        const status = dispos[key] || 'indispo';
+        const s = document.createElement('div');
+        s.className = 'cal-slot ' + status;
+        s.textContent = slot === 'soir' ? 'Soir' : 'A-midi';
+
+        if (editable) {
+          s.style.cursor = 'pointer';
+          s.title = 'Cliquer pour changer';
+          s.onclick = () => {
+            const states = ['dispo', 'indispo', 'reserve'];
+            const next = states[(states.indexOf(status) + 1) % states.length];
+            dispos[key] = next;
+            saveDispos();
+            renderCal('cal-grid', false);
+            renderCal('admin-cal-grid', true);
+          };
+        } else if (status === 'dispo' && !isPast) {
+          s.style.cursor = 'pointer';
+          s.title = 'Cliquer pour sélectionner ce créneau';
+          s.onclick = () => selectSlot(JOURS_FULL[i], slot === 'soir' ? 'Soir' : 'Après-midi', fmt(date));
+        }
+        cell.appendChild(s);
+      });
+
+      grid.appendChild(cell);
+    }
+  }
+
+  function selectSlot(jour, creneau, date) {
+    // Pré-remplir le formulaire restaurant
+    const sel = document.querySelector('#form-restaurant select:nth-of-type(2)');
+    if (sel) {
+      for (let o of sel.options) {
+        if (o.text.toLowerCase().includes(jour.toLowerCase())) {
+          sel.value = o.value; break;
+        }
+      }
+    }
+    // Scroll vers formulaire
+    document.querySelector('.demande-tabs').scrollIntoView({ behavior: 'smooth' });
+    // Notif visuelle
+    const notif = document.createElement('div');
+    notif.style.cssText = 'position:fixed;top:80px;right:20px;background:#1a1a1a;border:1px solid var(--or);color:var(--or);padding:0.8rem 1.2rem;font-size:0.78rem;z-index:999;letter-spacing:1px;';
+    notif.innerHTML = '✓ Créneau sélectionné : <strong>' + jour + ' ' + creneau + '</strong><br><span style="color:rgba(255,255,255,0.4);font-size:0.7rem">' + date + ' — Remplissez le formulaire ci-dessous</span>';
+    document.body.appendChild(notif);
+    setTimeout(() => notif.remove(), 4000);
+  }
+
+  function changeWeek(dir) {
+    const newOffset = currentWeekOffset + dir;
+    if (newOffset < 0) return;
+    currentWeekOffset = newOffset;
+    renderCal('cal-grid', false);
+    if (adminUnlocked) renderCal('admin-cal-grid', true);
+  }
+
+  function saveDispos() {
+    localStorage.setItem('bta_dispos', JSON.stringify(dispos));
+  }
+
+  function toggleAdmin(e) {
+    e.preventDefault();
+    const panel = document.getElementById('admin-panel');
+    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    if (panel.style.display === 'block') panel.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function checkAdmin() {
+    const pwd = document.getElementById('admin-pwd').value;
+    if (pwd === ADMIN_CODE) {
+      adminUnlocked = true;
+      document.getElementById('admin-login').style.display = 'none';
+      document.getElementById('admin-content').style.display = 'block';
+      renderCal('admin-cal-grid', true);
+    } else {
+      document.getElementById('pwd-error').style.display = 'block';
+    }
+  }
+
+  function applyAdmin() {
+    const day = document.getElementById('admin-day').value;
+    const slot = document.getElementById('admin-slot').value;
+    const status = document.getElementById('admin-status').value;
+    const key = currentWeekOffset + '_' + day + '_' + slot;
+    dispos[key] = status;
+    saveDispos();
+    renderCal('cal-grid', false);
+    renderCal('admin-cal-grid', true);
+    const saved = document.getElementById('admin-saved');
+    saved.style.display = 'block';
+    setTimeout(() => saved.style.display = 'none', 2000);
+  }
+
+  // Init
+  renderCal('cal-grid', false);
+
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--or)' : 'rgba(255,255,255,0.7)';
+    });
+  });
+</script>
+
+<!-- Bouton WhatsApp flottant -->
+<a href="https://wa.me/221777795674" target="_blank" style="
+  position: fixed; bottom: 24px; right: 24px; z-index: 999;
+  background: #25D366; color: white;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+  " onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 6px 28px rgba(37,211,102,0.6)'"
+    onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 20px rgba(37,211,102,0.4)'"
+  title="Nous écrire sur WhatsApp">
+  💬
+</a>
+
+</body>
+</html>
